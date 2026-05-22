@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Roshan R | Full Stack Developer</title>
+    <meta name="description" content="Official portfolio of Roshan R, a Full Stack Developer at SRM University specializing in AI, Machine Learning, and scalable web architectures.">
+    <meta name="keywords" content="Roshan R, Roshan R SRM University, Full Stack Developer Chennai, Roshan R Portfolio, Decode Labs Intern">
+    <meta name="author" content="Roshan R">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @media (hover: hover) and (pointer: fine) { * { cursor: none !important; } }
+        @media (hover: none) and (pointer: coarse) { #cursor-dot { display: none !important; } * { cursor: auto !important; } }
+        
+        body { background-color: #050505; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+        .font-heading { font-family: 'Space Grotesk', sans-serif; }
+        [x-cloak] { display: none !important; }
+
+        #cursor-dot {
+            width: 8px; height: 8px; background: #fff;
+            position: fixed; pointer-events: none; z-index: 1000;
+            border-radius: 50%; transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+        }
+
+        .photo-reveal-container {
+            overflow: hidden; border-radius: 1.5rem; background: #000;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .photo-reveal-container img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            filter: blur(4px) brightness(0.8);
+            transition: filter 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: scale(1.05);
+        }
+        .photo-reveal-container:hover img { filter: blur(0px) brightness(1); transform: scale(1); }
+
+        .text-stroke { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; transition: all 0.5s ease; }
+        .interactive:hover .text-stroke { -webkit-text-stroke: 1px rgba(255, 255, 255, 1); color: #fff; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .nav-blur { backdrop-filter: blur(30px); background: rgba(5,5,5,0.8); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        
+        .premium-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .premium-card:hover { transform: translateY(-10px) scale(1.01); background: rgba(255,255,255,0.05); border-color: rgba(255, 255, 255, 0.5); }
+
+        .section-header { color: #fff; font-family: 'Space Grotesk', sans-serif; letter-spacing: 0.5em; text-transform: uppercase; font-weight: 800; border-left: 4px solid #fff; padding-left: 15px; margin-bottom: 40px; }
+
+        .skill-item {
+            display: flex; align-items: center; gap: 12px; padding: 10px 18px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.03); border-radius: 6px; transition: all 0.3s ease;
+        }
+        .skill-item:hover { background: #fff; color: #000; border-color: #fff; }
+
+        input, select, textarea {
+            width: 100%; background: transparent; border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0; color: #fff; font-size: 11px; text-transform: uppercase;
+            letter-spacing: 0.2em; outline: none; transition: all 0.4s ease;
+        }
+        select.interactive:hover, select.interactive:focus { border-bottom-color: #fff; background: rgba(255,255,255,0.05); }
+        select option { background-color: #050505; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div id="cursor-dot"></div>
+
+    <nav class="fixed top-0 w-full z-[100] px-8 py-5 nav-blur">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#home" class="font-heading font-bold text-2xl tracking-tighter uppercase interactive">Roshan R</a>
+            <div class="hidden md:flex gap-10 text-[9px] uppercase tracking-[0.4em] font-bold text-white/70">
+                <a href="#home" class="hover:text-white transition-colors interactive">Home</a>
+                <a href="#about" class="hover:text-white transition-colors interactive">About</a>
+                <a href="#skills" class="hover:text-white transition-colors interactive">Skills</a>
+                <a href="#experience" class="hover:text-white transition-colors interactive">Experience</a>
+                <a href="#projects" class="hover:text-white transition-colors interactive">Projects</a>
+                <a href="#contact" class="hover:text-white transition-colors interactive">Contact</a>
+            </div>
+            <a href="RESUME ROSHAN R.pdf" download="RESUME ROSHAN R.pdf" class="bg-white text-black text-[10px] font-bold uppercase tracking-[0.2em] px-8 py-3 rounded-full hover:invert transition-all interactive">Resume</a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center px-8 pt-20">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <div class="reveal active">
+                <h2 class="text-white/50 font-heading mb-4 tracking-[0.6em] text-[10px] uppercase font-bold italic">Full Stack Developer</h2>
+                <h1 class="text-7xl md:text-[120px] font-heading font-bold leading-[0.9] tracking-tighter mb-10 uppercase">ROSHAN R</h1>
+                <p class="text-gray-400 text-3xl max-w-xl leading-snug font-light italic mb-10">Engineering clarity through scalable architectures and intelligent design systems.</p>
+                <div class="space-y-8">
+                    <div class="flex gap-10 border-l-2 border-white pl-8">
+                        <div><p class="text-[10px] text-white/40 mb-1 uppercase font-bold tracking-widest">Institution</p><p class="text-xs font-bold uppercase text-white">SRM University</p></div>
+                        <div><p class="text-[10px] text-white/40 mb-1 uppercase font-bold tracking-widest">Academic</p><p class="text-xs font-bold uppercase text-white">8.0 CGPA</p></div>
+                    </div>
+                    <div class="flex gap-8 pl-8 text-2xl text-white/60">
+                        <a href="https://www.linkedin.com/in/roshan-r-b3ab11348" target="_blank" class="social-link interactive" data-color="#0077B5"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/roshan-r" target="_blank" class="social-link interactive" data-color="#fff"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://instagram.com/roshan" target="_blank" class="social-link interactive" data-color="#E1306C"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal active flex justify-end">
+                <div class="relative w-full max-w-md aspect-[4/5] photo-reveal-container shadow-2xl interactive">
+                    <img src="profile.jpeg" alt="Roshan R Full Stack Developer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-16 items-start">
+            <div class="reveal">
+                <h2 class="section-header text-sm">Profile</h2>
+                <p class="text-4xl font-heading font-bold italic leading-tight">Building <span class="text-white">Impactful</span> technology <span class="text-white/20">Solutions.</span></p>
+            </div>
+            <div class="lg:col-span-2 space-y-10 text-gray-400 text-xl font-light reveal pt-2">
+                <p>I am a third year B.Tech student at SRM University, specialized in bridging the gap between complex backend architectures and high fidelity user experiences. My development philosophy centers on Clarity by Design ensuring every line of code serves both a functional and aesthetic purpose in a digital ecosystem.</p>
+                <p>To ensure my applications are as efficient as they are visually striking, I am currently deep diving into Data Structures and Algorithms. I believe that true Full Stack mastery requires a robust understanding of logic and computational efficiency, allowing for the creation of high performance software that scales effortlessly.</p>
+                <p>Beyond current projects, I am committed to continuous development, exploring the latest in Generative AI and optimized RESTful API designs. I thrive in high pressure hackathons, where I translate complex problems into scalable, production ready platforms like NovaPort. My goal is to build software that is technically superior and human centric.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 px-8 border-t border-white/10 bg-[#080808]">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-header text-sm reveal">Skills</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-1 px-1 bg-white/10 border border-white/10 reveal">
+                <div class="bg-[#050505] p-12 space-y-8">
+                    <h3 class="text-[11px] uppercase font-black tracking-[0.3em] text-white italic">Development</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="skill-item interactive">Python</div>
+                        <div class="skill-item interactive">React</div>
+                        <div class="skill-item interactive">Java</div>
+                        <div class="skill-item interactive">JavaScript</div>
+                    </div>
+                </div>
+                <div class="bg-[#050505] p-12 space-y-8 border-x border-white/5">
+                    <h3 class="text-[11px] uppercase font-black tracking-[0.3em] text-white italic">Intelligence</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="skill-item interactive">MySQL</div>
+                        <div class="skill-item interactive">TensorFlow</div>
+                        <div class="skill-item interactive">CNN</div>
+                    </div>
+                </div>
+                <div class="bg-[#050505] p-12 space-y-8">
+                    <h3 class="text-[11px] uppercase font-black tracking-[0.3em] text-white italic">Systems</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="skill-item interactive">DSA</div>
+                        <div class="skill-item interactive">DBMS</div>
+                        <div class="skill-item interactive">Networks</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-32 px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-20 reveal">
+                <h2 class="section-header text-sm mb-0">Experience</h2>
+                <div class="mt-8 md:mt-0 inline-flex items-center gap-4 px-6 py-3 rounded-full border border-white/10 bg-white/5">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <span class="text-[9px] uppercase tracking-[0.3em] font-bold text-white/70">Actively Seeking Opportunities</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 gap-6 reveal">
+                <div class="premium-card p-10 md:p-14 group interactive flex flex-col md:flex-row justify-between md:items-center gap-8">
+                    <div class="md:w-1/3">
+                        <span class="text-white/40 font-mono text-[10px] uppercase tracking-[0.3em] italic font-bold mb-4 block">May June</span>
+                        <h3 class="text-3xl md:text-4xl font-heading font-bold mb-2 uppercase tracking-tighter text-white">Decode Labs</h3>
+                        <p class="text-white/60 text-[10px] font-bold uppercase tracking-[0.3em]">Full Stack Developer Intern</p>
+                    </div>
+                    <div class="md:w-2/3">
+                        <p class="text-gray-400 text-lg font-light leading-relaxed">Developed and launched a fully responsive pixel perfect website featuring a high fidelity UI UX aesthetic. Optimized backend scalability by refining RESTful APIs and database queries.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-32 px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-header text-sm mb-20 reveal">Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 reveal">
+                <div class="premium-card p-16 group interactive flex flex-col justify-between">
+                    <div>
+                        <span class="text-white/40 font-mono text-[14px] uppercase tracking-[0.4em] italic font-bold mb-10 block">01</span>
+                        <h3 class="text-5xl font-heading font-bold mb-6 uppercase tracking-tighter text-white">Tomato Leaf AI</h3>
+                        <p class="text-gray-400 text-lg font-light leading-relaxed mb-10">Deep learning diagnostic system identifying agricultural pathologies via CNN architectures.</p>
+                    </div>
+                    <a href="https://tomato-disease-frontend-brown.vercel.app/" target="_blank" class="inline-block border border-white/20 text-white text-[10px] font-bold uppercase tracking-[0.3em] px-10 py-5 rounded-lg hover:bg-white hover:text-black transition-all duration-300 w-fit">View Project</a>
+                </div>
+                <div class="premium-card p-16 group interactive flex flex-col justify-between">
+                    <div>
+                        <span class="text-white/40 font-mono text-[14px] uppercase tracking-[0.4em] italic font-bold mb-10 block">02</span>
+                        <h3 class="text-5xl font-heading font-bold mb-6 uppercase tracking-tighter text-white">NovaPort</h3>
+                        <p class="text-gray-400 text-lg font-light leading-relaxed mb-10">AI driven export compliance and international trade analytics platform.</p>
+                    </div>
+                    <a href="https://novaport-ai.vercel.app/" target="_blank" class="inline-block border border-white/20 text-white text-[10px] font-bold uppercase tracking-[0.3em] px-10 py-5 rounded-lg hover:bg-white hover:text-black transition-all duration-300 w-fit">View Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
+            <div class="reveal">
+                <h2 class="section-header text-sm mb-16">Contact</h2>
+                <div class="space-y-2">
+                    <h3 class="text-6xl md:text-8xl font-heading font-bold uppercase tracking-tighter leading-none">Let's <span class="text-stroke">Talk</span></h3>
+                    <h3 class="text-6xl md:text-8xl font-heading font-bold uppercase tracking-tighter leading-none">About <span class="text-stroke">Work.</span></h3>
+                </div>
+                <div class="mt-20 space-y-10">
+                    <p class="text-gray-400 text-xl font-light leading-relaxed max-w-md">I am currently open to new collaborations and full stack opportunities. Whether you have a project idea in mind or just want to chat about tech, feel free to reach out.</p>
+                    <div class="interactive group">
+                        <p class="text-[10px] text-white/30 uppercase tracking-[0.5em] font-bold mb-2">Mail Address</p>
+                        <a href="mailto:rr8787352@gmail.com" class="text-2xl md:text-4xl font-heading font-bold text-white uppercase tracking-tighter">rr8787352@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="premium-card p-12 rounded-[2.5rem] reveal shadow-2xl">
+                <form class="space-y-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <input type="text" placeholder="YOUR NAME" required class="interactive">
+                        <input type="email" placeholder="EMAIL ADDRESS" required class="interactive">
+                    </div>
+                    <select required class="interactive">
+                        <option value="" disabled selected>SELECT PROJECT SCOPE</option>
+                        <option value="web">FULL STACK DEVELOPMENT</option>
+                        <option value="ml">MACHINE LEARNING AI</option>
+                    </select>
+                    <textarea rows="3" placeholder="PROJECT BRIEFING" class="interactive"></textarea>
+                    <button type="submit" class="w-full py-8 mt-6 bg-white text-black font-bold rounded-2xl hover:bg-[#e5e5e5] transition-all uppercase text-[11px] tracking-[0.5em] italic shadow-2xl interactive">Initiate Connection</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 px-8 border-t border-white/5 text-[9px] uppercase tracking-[0.8em] text-white/20 font-bold italic text-center">
+        © 2026 ROSHAN R SRM UNIVERSITY 8.0 CGPA
+    </footer>
+
+    <script>
+        const dot = document.querySelector('#cursor-dot');
+        const interactives = document.querySelectorAll('.interactive');
+        document.addEventListener('mousemove', (e) => { dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px'; });
+        interactives.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                dot.style.width = '40px'; dot.style.height = '40px'; dot.style.opacity = '0.3';
+                if(el.classList.contains('social-link')) {
+                    const brandColor = el.getAttribute('data-color');
+                    dot.style.background = brandColor;
+                    el.style.color = brandColor;
+                }
+            });
+            el.addEventListener('mouseleave', () => {
+                dot.style.width = '8px'; dot.style.height = '8px'; dot.style.opacity = '1';
+                dot.style.background = '#fff';
+                if(el.classList.contains('social-link')) { el.style.color = 'rgba(255,255,255,0.6)'; }
+            });
+        });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
